@@ -2518,6 +2518,21 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 pub fn load_custom_client() {
     // Henko Nexion (Ceprotech): internal app name, no spaces (used for exe, service, URI scheme).
     *config::APP_NAME.write().unwrap() = "HenkoNexion".to_owned();
+    // Henko Nexion: server, relay and public key built in (the key is public, not a secret).
+    {
+        let mut d = config::DEFAULT_SETTINGS.write().unwrap();
+        d.insert("custom-rendezvous-server".to_owned(), "soporte.ceprotech.es".to_owned());
+        d.insert("relay-server".to_owned(), "soporte.ceprotech.es".to_owned());
+        d.insert(
+            "key".to_owned(),
+            "uMUO6Ys68NQJT8fzMCvJB89mwBUjC2xGrVM4phBfBIQ=".to_owned(),
+        );
+    }
+    // Dark theme by default (the user can still change it).
+    config::DEFAULT_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert("theme".to_owned(), "dark".to_owned());
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
